@@ -68,6 +68,7 @@ export interface WeeklyReport {
 export interface CompetitorProduct {
   productName: string;
   category: string;
+  competitorName: string;
   ourPrice: number;
   ourSales: number;
   competitorPrice: number;

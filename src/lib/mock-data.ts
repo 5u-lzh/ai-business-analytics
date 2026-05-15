@@ -58,7 +58,7 @@ export const mockData: MerchantData = {
   marketingActivities: [
     {
       id: "act001",
-      name: "618 年中大促",
+      name: "五月焕新季",
       type: "flash_sale",
       startDate: "2026-05-15",
       endDate: "2026-05-20",
@@ -148,7 +148,7 @@ export const mockData: MerchantData = {
       id: "wr002",
       weekStart: "2026-05-12",
       weekEnd: "2026-05-18",
-      summary: "618 大促预热效果显著，销售额大幅提升，日均订单量突破 1000 单。",
+      summary: "五月焕新季活动效果显著，销售额大幅提升，日均订单量突破 1000 单。",
       totalRevenue: 520000,
       totalOrders: 7800,
       avgOrderValue: 66.7,
@@ -156,13 +156,13 @@ export const mockData: MerchantData = {
       revenueGrowth: 35.1,
       orderGrowth: 33.6,
       highlights: [
-        "618 大促首日销售额突破 12 万",
+        "五月焕新季首日销售额突破 12 万",
         "蓝牙耳机 Pro 单品日销破 200 件",
         "客单价提升至 66.7 元，环比 +1.2%",
       ],
       issues: [
         "客服咨询量激增 300%，平均响应时间延长至 5 分钟",
-        "部分商品库存告急，需调整大促策略",
+        "部分商品库存告急，需调整活动策略",
       ],
     },
     {
@@ -189,21 +189,21 @@ export const mockData: MerchantData = {
   ],
 
   competitorData: [
-    { productName: "无线蓝牙耳机 Pro", category: "数码配件", ourPrice: 199, ourSales: 2340, competitorPrice: 189, competitorSales: 3100, avgMarketPrice: 195, marketShare: 18.5 },
-    { productName: "智能手表 S3", category: "智能穿戴", ourPrice: 599, ourSales: 987, competitorPrice: 649, competitorSales: 1200, avgMarketPrice: 620, marketShare: 12.3 },
-    { productName: "便携充电宝 20000mAh", category: "数码配件", ourPrice: 89, ourSales: 5678, competitorPrice: 79, competitorSales: 7200, avgMarketPrice: 85, marketShare: 22.1 },
-    { productName: "机械键盘 K87", category: "电脑外设", ourPrice: 299, ourSales: 1456, competitorPrice: 279, competitorSales: 1800, avgMarketPrice: 290, marketShare: 15.8 },
-    { productName: "无线鼠标 Air", category: "电脑外设", ourPrice: 79, ourSales: 3890, competitorPrice: 69, competitorSales: 5200, avgMarketPrice: 74, marketShare: 20.4 },
-    { productName: "USB-C 扩展坞", category: "数码配件", ourPrice: 159, ourSales: 2100, competitorPrice: 169, competitorSales: 1800, avgMarketPrice: 162, marketShare: 16.7 },
-    { productName: "智能手环 B2", category: "智能穿戴", ourPrice: 249, ourSales: 1678, competitorPrice: 229, competitorSales: 2300, avgMarketPrice: 240, marketShare: 14.2 },
-    { productName: "电竞鼠标垫 大号", category: "电脑外设", ourPrice: 49, ourSales: 6789, competitorPrice: 45, competitorSales: 8000, avgMarketPrice: 47, marketShare: 25.3 },
+    { productName: "无线蓝牙耳机 Pro", category: "数码配件", competitorName: "声美旗舰店", ourPrice: 199, ourSales: 2340, competitorPrice: 189, competitorSales: 3100, avgMarketPrice: 195, marketShare: 18.5 },
+    { productName: "智能手表 S3", category: "智能穿戴", competitorName: "华耀数码旗舰店", ourPrice: 599, ourSales: 987, competitorPrice: 649, competitorSales: 1200, avgMarketPrice: 620, marketShare: 12.3 },
+    { productName: "便携充电宝 20000mAh", category: "数码配件", competitorName: "闪极旗舰店", ourPrice: 89, ourSales: 5678, competitorPrice: 79, competitorSales: 7200, avgMarketPrice: 85, marketShare: 22.1 },
+    { productName: "机械键盘 K87", category: "电脑外设", competitorName: "雷柏旗舰店", ourPrice: 299, ourSales: 1456, competitorPrice: 279, competitorSales: 1800, avgMarketPrice: 290, marketShare: 15.8 },
+    { productName: "无线鼠标 Air", category: "电脑外设", competitorName: "罗技旗舰店", ourPrice: 79, ourSales: 3890, competitorPrice: 69, competitorSales: 5200, avgMarketPrice: 74, marketShare: 20.4 },
+    { productName: "USB-C 扩展坞", category: "数码配件", competitorName: "绿联旗舰店", ourPrice: 159, ourSales: 2100, competitorPrice: 169, competitorSales: 1800, avgMarketPrice: 162, marketShare: 16.7 },
+    { productName: "智能手环 B2", category: "智能穿戴", competitorName: "小米旗舰店", ourPrice: 249, ourSales: 1678, competitorPrice: 229, competitorSales: 2300, avgMarketPrice: 240, marketShare: 14.2 },
+    { productName: "电竞鼠标垫 大号", category: "电脑外设", competitorName: "雷蛇旗舰店", ourPrice: 49, ourSales: 6789, competitorPrice: 45, competitorSales: 8000, avgMarketPrice: 47, marketShare: 25.3 },
   ],
 
   aiQAPresets: [
     {
       id: "qa001",
       question: "上周店铺整体经营情况如何？",
-      answer: "上周（5月12日-5月18日）店铺总销售额 **52万元**，环比增长 **35.1%**。总订单量 **7800单**，客单价 **66.7元**。表现最好的商品是「无线蓝牙耳机 Pro」，单周销量突破 **1400件**。主要得益于 618 大促预热活动带来的流量增长。",
+      answer: "上周（5月12日-5月18日）店铺总销售额 **52万元**，环比增长 **35.1%**。总订单量 **7800单**，客单价 **66.7元**。表现最好的商品是「无线蓝牙耳机 Pro」，单周销量突破 **1400件**。主要得益于五月焕新季活动带来的流量增长。",
       chartType: "line",
       chartData: [
         { label: "周一", revenue: 68000, orders: 1020 },
@@ -231,7 +231,7 @@ export const mockData: MerchantData = {
     {
       id: "qa003",
       question: "最近一次营销活动效果如何？",
-      answer: "正在进行中的 **618 年中大促** 效果显著：\n\n📊 **活动前** (5/8-5/14): 日均销售额约 **4.1万元**\n🔥 **活动中** (5/15-至今): 日均销售额约 **7.4万元**，提升 **82%**\n\n参与活动的商品中，「便携充电宝」和「蓝牙耳机 Pro」表现最为突出，销量分别增长了 **120%** 和 **95%**。建议加大这两款商品的推广力度。",
+      answer: "正在进行中的 **五月焕新季** 效果显著：\n\n📊 **活动前** (5/8-5/14): 日均销售额约 **4.1万元**\n🔥 **活动中** (5/15-至今): 日均销售额约 **7.4万元**，提升 **82%**\n\n参与活动的商品中，「便携充电宝」和「蓝牙耳机 Pro」表现最为突出，销量分别增长了 **120%** 和 **95%**。建议加大这两款商品的推广力度。",
       chartType: "bar",
       chartData: [
         { name: "活动前", revenue: 285000 },

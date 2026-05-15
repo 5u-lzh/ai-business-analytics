@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Bot, MessageSquare, ChevronRight } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Bot, MessageSquare, ChevronRight, Send } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -34,6 +34,30 @@ export function AISidebar() {
   const presets: QAItem[] = mockData.aiQAPresets;
   const [selectedId, setSelectedId] = useState<string>(presets[0]?.id ?? "");
   const selectedQA = presets.find((qa) => qa.id === selectedId);
+  const [inputValue, setInputValue] = useState("");
+  const [chatMessages, setChatMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [chatMessages]);
+
+  const handleSend = () => {
+    if (!inputValue.trim()) return;
+    const question = inputValue.trim();
+    setInputValue("");
+    setChatMessages((prev) => [...prev, { role: "user", content: question }]);
+    setTimeout(() => {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content:
+            "收到您的问题。目前智能助手仅支持预设问题的分析，您可以点击上方的建议问题查看经营概况、商品排行、营销效果等信息。自定义问答功能将在后续版本上线。",
+        },
+      ]);
+    }, 800);
+  };
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
@@ -121,6 +145,44 @@ export function AISidebar() {
               )}
           </div>
         )}
+      </div>
+      {/* Input area */}
+      <div className="border-t p-3 shrink-0">
+        {chatMessages.length > 0 && (
+          <div className="mb-3 max-h-[120px] overflow-y-auto space-y-2">
+            {chatMessages.map((msg, i) => (
+              <div
+                key={i}
+                className={cn(
+                  "text-xs p-2 rounded-lg",
+                  msg.role === "user"
+                    ? "bg-blue-50 text-blue-700 ml-4"
+                    : "bg-gray-50 text-muted-foreground mr-4"
+                )}
+              >
+                {msg.content}
+              </div>
+            ))}
+            <div ref={chatEndRef} />
+          </div>
+        )}
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") handleSend(); }}
+            placeholder="输入你的问题..."
+            className="flex-1 h-9 rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          />
+          <button
+            onClick={handleSend}
+            disabled={!inputValue.trim()}
+            className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm h-9 px-3 text-sm font-medium transition-colors hover:bg-primary/90 disabled:opacity-50 disabled:pointer-events-none"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
   );

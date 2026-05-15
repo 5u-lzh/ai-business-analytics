@@ -155,6 +155,7 @@ export function RankingTab() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>竞品店铺</TableHead>
                   <TableHead>商品名称</TableHead>
                   <TableHead className="text-right">我方价格</TableHead>
                   <TableHead className="text-right">竞品价格</TableHead>
@@ -180,8 +181,12 @@ export function RankingTab() {
                         "bg-blue-50/60 hover:bg-blue-50 dark:bg-blue-950/20 dark:hover:bg-blue-950/30",
                       )}
                     >
+                      {/* 竞品店铺 */}
+                      <TableCell className="max-w-[100px] truncate">
+                        <span className="font-medium">{item.competitorName}</span>
+                      </TableCell>
                       {/* 商品名称 */}
-                      <TableCell className="max-w-[140px] truncate font-medium">
+                      <TableCell className="max-w-[120px] truncate font-medium">
                         {item.productName}
                       </TableCell>
 

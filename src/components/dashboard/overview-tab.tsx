@@ -1,7 +1,7 @@
 "use client";
 
 import { mockData } from "@/lib/mock-data";
-import type { DailySale, CategorySummary, Product } from "@/lib/types";
+import type { DailySale, CategorySummary } from "@/lib/types";
 import {
   Card,
   CardHeader,
@@ -123,15 +123,12 @@ export function OverviewTab() {
   const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
   const refundRate = 2.3; // mock
 
-  /* top 10 products by sales */
-  const topProducts: Product[] = [...mockData.products]
-    .sort((a, b) => b.sales - a.sales)
-    .slice(0, 10);
-
   /* line-chart data: last 30 days */
   const lineData = last30Days.map((d) => ({
     date: d.date.slice(5),   // MM-DD
     revenue: d.revenue,
+    visitors: d.visitors,
+    conversionRate: d.conversionRate,
   }));
 
   /* pie-chart data */
@@ -300,72 +297,43 @@ export function OverviewTab() {
         </Card>
       </div>
 
-      {/* ---- Top Products Table ---- */}
+      {/* ---- Traffic Analysis ---- */}
       <Card>
         <CardHeader>
-          <CardTitle>热销商品 Top 10</CardTitle>
+          <CardTitle>流量分析</CardTitle>
         </CardHeader>
-        <CardContent className="p-0 sm:px-4 sm:pb-4">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b text-left text-xs text-muted-foreground">
-                  <th className="whitespace-nowrap px-4 py-3 font-medium sm:pl-0">
-                    排名
-                  </th>
-                  <th className="whitespace-nowrap px-4 py-3 font-medium">
-                    商品名称
-                  </th>
-                  <th className="whitespace-nowrap px-4 py-3 font-medium">
-                    类目
-                  </th>
-                  <th className="whitespace-nowrap px-4 py-3 text-right font-medium">
-                    销量
-                  </th>
-                  <th className="whitespace-nowrap px-4 py-3 text-right font-medium">
-                    销售额
-                  </th>
-                  <th className="whitespace-nowrap px-4 py-3 text-right font-medium">
-                    利润
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {topProducts.map((product, i) => (
-                  <tr
-                    key={product.id}
-                    className="border-b last:border-b-0 hover:bg-muted/30 transition-colors"
-                  >
-                    <td className="px-4 py-3 sm:pl-0">
-                      <span
-                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium ${
-                          i < 3
-                            ? "bg-primary/10 text-primary"
-                            : "bg-muted text-muted-foreground"
-                        }`}
-                      >
-                        {i + 1}
-                      </span>
-                    </td>
-                    <td className="max-w-[200px] truncate px-4 py-3 font-medium">
-                      {product.name}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      {product.category}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums">
-                      {formatNumber(product.sales)}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums font-medium">
-                      {formatCurrency(product.revenue)}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums text-emerald-600">
-                      {formatCurrency(product.profit)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <CardContent>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Visitors chart */}
+            <div>
+              <h4 className="text-sm font-medium mb-3 text-muted-foreground">日访问量</h4>
+              <div className="h-[180px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={lineData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" />
+                    <XAxis dataKey="date" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+                    <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={50} />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="visitors" name="访客数" stroke="#8b5cf6" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            {/* Conversion rate chart */}
+            <div>
+              <h4 className="text-sm font-medium mb-3 text-muted-foreground">转化率</h4>
+              <div className="h-[180px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={lineData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" />
+                    <XAxis dataKey="date" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+                    <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={50} domain={[0, 6]} />
+                    <Tooltip formatter={(value) => [`${value}%`, "转化率"]} />
+                    <Line type="monotone" dataKey="conversionRate" name="转化率" stroke="#10b981" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>
